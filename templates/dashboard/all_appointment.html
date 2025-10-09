@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>DOCTOR APP</title>
+        <!-- ✅ Local Bootstrap CSS -->
+        <!-- ✅ Full Bootstrap CSS -->
+        <link rel="stylesheet"
+            href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+
+        <!-- ✅ FontAwesome -->
+        <link rel="stylesheet"
+            href="{{ url_for('static', filename='css/all.min.css') }}">
+
+        <!-- ✅ Custom Style -->
+        <link rel="stylesheet"
+            href="{{ url_for('static', filename='css/style.css') }}">
+
+    </head>
+    <body>
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <h4 class="p-3">
+                <i class="fas fa-tachometer-alt"></i>
+                <span class="sidebar-text">Doctor App</span>
+            </h4>
+
+            <a href="{{ url_for('dashboard.dashboard') }}">
+                <i class="fas fa-home"></i>
+                <span class="sidebar-text">Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_doctors') }}">
+                <i class="fas fa-user-md"></i>
+                <span class="sidebar-text">All Doctors</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_patients') }}">
+                <i class="fas fa-procedures"></i>
+                <span class="sidebar-text">All Patients</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_appointments') }}">
+                <i class="fas fa-calendar-check"></i>
+                <span class="sidebar-text">Appointments</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_invoices') }}">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span class="sidebar-text">Invoices</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_messages') }}">
+                <i class="fas fa-envelope"></i>
+                <span class="sidebar-text">Messages</span>
+            </a>
+            <a href="{{ url_for('dashboard.all_questions') }}">
+                <i class="fas fa-question-circle"></i>
+                <span class="sidebar-text">Questions</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_notes') }}">
+                <i class="fas fa-sticky-note"></i>
+                <span class="sidebar-text">Notes</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_reports') }}">
+                <i class="fas fa-chart-line"></i>
+                <span class="sidebar-text">Reports</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_tasks') }}">
+                <i class="fas fa-tasks"></i>
+                <span class="sidebar-text">Tasks</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_payments') }}">
+                <i class="fas fa-credit-card"></i>
+                <span class="sidebar-text">Payments</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.health_tracker') }}">
+                <i class="fas fa-heartbeat"></i>
+                <span class="sidebar-text">Health Tracker</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.dictations') }}">
+                <i class="fas fa-microphone"></i>
+                <span class="sidebar-text">Dictations</span>
+            </a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <nav class="navbar navbar-light bg-light mb-4 rounded">
+                <div class="container-fluid">
+                    <!-- ✅ Toggle Button -->
+                    <button class="btn btn-outline-secondary btn-sm"
+                        id="toggleBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <span class="navbar-brand ms-2">Doctor App</span>
+
+                    <!-- ✅ Profile Dropdown -->
+                    <div class="dropdown">
+                        <button
+                            class="btn btn-light"
+                            type="button"
+                            id="profileDropdown"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <i class="fas fa-user-circle fa-3x"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end"
+                            aria-labelledby="profileDropdown">
+                            <li class="dropdown-header text-center">
+                                <i class="fas fa-user-circle me-2"></i>
+                                <strong>Admin</strong><br />
+                                <small>admin@example.com</small>
+                            </li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li><a class="dropdown-item" href="#"><i
+                                        class="fas fa-user me-2"></i> My
+                                    Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i
+                                        class="fas fa-cog me-2"></i>
+                                    Settings</a></li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li><a class="dropdown-item text-danger" href="#"><i
+                                        class="fas fa-sign-out-alt me-2"></i>
+                                    Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+            <div class="card mb-4">
+      <div class="card-header bg-dark text-white">
+        <i class="fas fa-calendar-check"></i> All Appointments
+      </div>
+      <div class="card-body">
+        <table class="table table-hover align-middle" id="appointmentsTable">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Doctor</th>
+              <th>Patient</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Mode</th>
+              <th>Reason</th>
+              <th>Status</th>
+              <th>Fee</th>
+              <th>Payment Mode</th>
+              <th>Created At</th>
+            </tr>
+          </thead>
+          <tbody id="appointmentsBody">
+            <tr>
+              <td colspan="11" class="text-center text-muted">Loading appointments...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Bootstrap JS -->
+  <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+  <!-- ✅ Custom Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("/api/all_appointments")
+        .then(res => res.json())
+        .then(data => {
+          const tbody = document.getElementById("appointmentsBody");
+          tbody.innerHTML = "";
+
+          if (data.success && data.appointments.length > 0) {
+            data.appointments.forEach((appt, i) => {
+              const row = `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td>${appt.doctor_name || 'N/A'}</td>
+                  <td>${appt.patient_name || 'N/A'}</td>
+                  <td>${appt.appointment_date || 'N/A'}</td>
+                  <td>${appt.appointment_time || 'N/A'}</td>
+                  <td>${appt.mode || 'N/A'}</td>
+                  <td>${appt.reason || 'N/A'}</td>
+                  <td>
+                    <span class="badge ${appt.status === 'confirmed' ? 'bg-success' : 'bg-warning text-dark'}">
+                      ${appt.status}
+                    </span>
+                  </td>
+                  <td>$${appt.fee.toFixed(2)}</td>
+                  <td>${appt.payment_mode || 'N/A'}</td>
+                  <td>${appt.created_at || 'N/A'}</td>
+                </tr>`;
+              tbody.insertAdjacentHTML("beforeend", row);
+            });
+          } else {
+            tbody.innerHTML = `<tr><td colspan="11" class="text-center text-danger">🚫 No appointments found</td></tr>`;
+          }
+        })
+        .catch(err => {
+          console.error("❌ Error loading appointments:", err);
+          document.getElementById("appointmentsBody").innerHTML =
+            `<tr><td colspan="11" class="text-center text-danger">⚠️ Error fetching appointments</td></tr>`;
+        });
+    });
+  </script>
+
+        </div>
+
+        <!-- ✅ Local Bootstrap JS -->
+        <script
+            src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+
+        <!-- ✅ Local Chart.js -->
+        <script
+            src="{{ url_for('static', filename='js/chart.min.js') }}"></script>
+
+        <!-- ✅ Custom Script (Sidebar + Chart) -->
+        <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    </body>
+</html>

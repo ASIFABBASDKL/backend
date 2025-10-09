@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doctor App - All Patients</title>
+
+    <!-- ✅ Bootstrap CSS -->
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <!-- ✅ FontAwesome -->
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/all.min.css') }}">
+    <!-- ✅ Custom CSS -->
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <h4 class="p-3">
+        <i class="fas fa-tachometer-alt"></i>
+        <span class="sidebar-text">Doctor App</span>
+      </h4>
+
+      <a href="{{ url_for('dashboard.dashboard') }}">
+        <i class="fas fa-home"></i>
+        <span class="sidebar-text">Dashboard</span>
+      </a>
+
+      <a href="{{ url_for('dashboard.all_doctors') }}">
+        <i class="fas fa-user-md"></i>
+        <span class="sidebar-text">All Doctors</span>
+      </a>
+
+      <a href="{{ url_for('dashboard.all_patients') }}">
+        <i class="fas fa-procedures"></i>
+        <span class="sidebar-text">All Patients</span>
+      </a>
+
+      <a href="{{ url_for('dashboard.all_appointments') }}">
+        <i class="fas fa-calendar-check"></i>
+        <span class="sidebar-text">Appointments</span>
+      </a>
+
+      <a href="{{ url_for('dashboard.all_invoices') }}">
+        <i class="fas fa-file-invoice-dollar"></i>
+        <span class="sidebar-text">Invoices</span>
+      </a>
+
+      <a href="{{ url_for('dashboard.all_messages') }}">
+        <i class="fas fa-envelope"></i>
+        <span class="sidebar-text">Messages</span>
+      </a>
+      <a href="{{ url_for('dashboard.all_questions') }}">
+        <i class="fas fa-question-circle"></i>
+        <span class="sidebar-text">Questions</span>
+      </a>
+
+      <a href="{{ url_for('dashboard.all_notes') }}">
+        <i class="fas fa-sticky-note"></i>
+        <span class="sidebar-text">Notes</span>
+      </a>
+
+      <a href="{{ url_for('dashboard.all_reports') }}">
+        <i class="fas fa-chart-line"></i>
+        <span class="sidebar-text">Reports</span>
+      </a>
+
+      <a href="{{ url_for('dashboard.all_tasks') }}">
+        <i class="fas fa-tasks"></i>
+        <span class="sidebar-text">Tasks</span>
+      </a>
+
+      <a href="{{ url_for('dashboard.all_payments') }}">
+        <i class="fas fa-credit-card"></i>
+        <span class="sidebar-text">Payments</span>
+      </a>
+
+      <a href="{{ url_for('dashboard.health_tracker') }}">
+        <i class="fas fa-heartbeat"></i>
+        <span class="sidebar-text">Health Tracker</span>
+      </a>
+
+      <a href="{{ url_for('dashboard.dictations') }}">
+        <i class="fas fa-microphone"></i>
+        <span class="sidebar-text">Dictations</span>
+      </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+      <nav class="navbar navbar-light bg-light mb-4 rounded">
+        <div class="container-fluid">
+          <!-- ✅ Toggle Button -->
+          <button class="btn btn-outline-secondary btn-sm" id="toggleBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+
+          <span class="navbar-brand ms-2">Welcome, Doctor App</span>
+
+          <!-- ✅ Profile Dropdown -->
+          <div class="dropdown">
+            <button
+              class="btn btn-light"
+              type="button"
+              id="profileDropdown"
+              data-bs-toggle="dropdown"
+              aria-expanded="false">
+              <i class="fas fa-user-circle fa-3x"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end"
+              aria-labelledby="profileDropdown">
+              <li class="dropdown-header text-center">
+                <i class="fas fa-user-circle me-2"></i>
+                <strong>Admin</strong><br />
+                <small>admin@example.com</small>
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item" href="#"><i
+                    class="fas fa-user me-2"></i> My Profile</a></li>
+              <li><a class="dropdown-item" href="#"><i
+                    class="fas fa-cog me-2"></i> Settings</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item text-danger" href="#"><i
+                    class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Patients Table -->
+      <div class="card mb-4">
+        <div class="card-header bg-dark text-white">
+          <i class="fas fa-users"></i> All Patients
+        </div>
+        <div class="card-body">
+          <table class="table table-hover align-middle" id="patientsTable">
+            <thead class="table-light">
+              <tr>
+                <th>#</th>
+                <th>Patient</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Address</th>
+                <th>DOB</th>
+                <th>Created At</th>
+              </tr>
+            </thead>
+            <tbody id="patientsBody">
+              <!-- Patients load dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✅ Bootstrap JS -->
+    <script
+      src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+    <!-- ✅ Custom Script -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <!-- ✅ Fetch Patients Script -->
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+  fetch("/api/admin/fetch_all_patients")
+    .then(res => res.json())
+    .then(data => {
+      console.log("📡 API Response:", data); // ✅ Debug in browser console
+      const tbody = document.getElementById("patientsBody");
+      tbody.innerHTML = "";
+
+      if (data.success && Array.isArray(data.patients)) {
+        if (data.patients.length > 0) {
+          data.patients.forEach((p, i) => {
+            const row = `
+              <tr>
+                <td>${i + 1}</td>
+                <td>
+                  <img src="${p.imagePath}" 
+                       class="rounded-circle me-2" width="40" height="40">
+                  ${p.fullName || 'N/A'}
+                </td>
+                <td>${p.email || 'N/A'}</td>
+                <td>${p.contact || 'N/A'}</td>
+                <td>${p.address || 'N/A'}</td>
+                <td>${p.dateOfBirth || 'N/A'}</td>
+                <td>${p.createdAt || 'N/A'}</td>
+              </tr>`;
+            tbody.insertAdjacentHTML("beforeend", row);
+          });
+        } else {
+          tbody.innerHTML =
+            `<tr><td colspan="7" class="text-center text-danger">🚫 No patients found</td></tr>`;
+        }
+      } else {
+        tbody.innerHTML =
+          `<tr><td colspan="7" class="text-center text-danger">⚠️ Invalid API response</td></tr>`;
+      }
+    })
+    .catch(err => {
+      console.error("❌ Error loading patients:", err);
+      document.getElementById("patientsBody").innerHTML =
+        `<tr><td colspan="7" class="text-center text-danger">⚠️ Error fetching patients</td></tr>`;
+    });
+});
+</script>
+
+  </body>
+</html>

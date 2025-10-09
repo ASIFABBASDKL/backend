@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>DOCTOR APP</title>
+
+        <!-- ✅ Local Bootstrap CSS -->
+        <link rel="stylesheet"
+            href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+        <!-- ✅ FontAwesome -->
+        <link rel="stylesheet"
+            href="{{ url_for('static', filename='css/all.min.css') }}">
+        <!-- ✅ Custom Style -->
+        <link rel="stylesheet"
+            href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <h4 class="p-3">
+                <i class="fas fa-tachometer-alt"></i>
+                <span class="sidebar-text">Doctor App</span>
+            </h4>
+
+            <a href="{{ url_for('dashboard.dashboard') }}">
+                <i class="fas fa-home"></i>
+                <span class="sidebar-text">Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_doctors') }}">
+                <i class="fas fa-user-md"></i>
+                <span class="sidebar-text">All Doctors</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_patients') }}">
+                <i class="fas fa-procedures"></i>
+                <span class="sidebar-text">All Patients</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_appointments') }}">
+                <i class="fas fa-calendar-check"></i>
+                <span class="sidebar-text">Appointments</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_invoices') }}">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span class="sidebar-text">Invoices</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_messages') }}">
+                <i class="fas fa-envelope"></i>
+                <span class="sidebar-text">Messages</span>
+            </a>
+            <a href="{{ url_for('dashboard.all_questions') }}">
+                <i class="fas fa-question-circle"></i>
+                <span class="sidebar-text">Questions</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_notes') }}">
+                <i class="fas fa-sticky-note"></i>
+                <span class="sidebar-text">Notes</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_reports') }}">
+                <i class="fas fa-chart-line"></i>
+                <span class="sidebar-text">Reports</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_tasks') }}">
+                <i class="fas fa-tasks"></i>
+                <span class="sidebar-text">Tasks</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.all_payments') }}">
+                <i class="fas fa-credit-card"></i>
+                <span class="sidebar-text">Payments</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.health_tracker') }}">
+                <i class="fas fa-heartbeat"></i>
+                <span class="sidebar-text">Health Tracker</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.dictations') }}">
+                <i class="fas fa-microphone"></i>
+                <span class="sidebar-text">Dictations</span>
+            </a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <nav class="navbar navbar-light bg-light mb-4 rounded">
+                <div class="container-fluid">
+                    <!-- ✅ Toggle Button -->
+                    <button class="btn btn-outline-secondary btn-sm"
+                        id="toggleBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <span class="navbar-brand ms-2">Doctor App</span>
+
+                    <!-- ✅ Profile Dropdown -->
+                    <div class="dropdown">
+                        <button class="btn btn-light" type="button"
+                            id="profileDropdown"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle fa-3x"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end"
+                            aria-labelledby="profileDropdown">
+                            <li class="dropdown-header text-center">
+                                <i class="fas fa-user-circle me-2"></i>
+                                <strong>Admin</strong><br />
+                                <small>admin@example.com</small>
+                            </li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li><a class="dropdown-item" href="#"><i
+                                        class="fas fa-user me-2"></i> My
+                                    Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i
+                                        class="fas fa-cog me-2"></i>
+                                    Settings</a></li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li><a class="dropdown-item text-danger" href="#"><i
+                                        class="fas fa-sign-out-alt me-2"></i>
+                                    Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Questions Table -->
+            <div class="card mb-4">
+                <div
+                    class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                    <span><i class="fas fa-question-circle"></i> All
+                        Questions</span>
+                    <!-- ✅ Add Question Button -->
+                    <button class="btn btn-success btn-sm"
+                        data-bs-toggle="modal"
+                        data-bs-target="#addQuestionModal">
+                        <i class="fas fa-plus"></i> Add Question
+                    </button>
+                </div>
+                <div class="card-body">
+                    <table class="table table-hover align-middle"
+                        id="questionsTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Category</th>
+                                <th>Question</th>
+                                <th>Type</th>
+                                <th>Option 1</th>
+                                <th>Option 2</th>
+                                <th>Sub Question 1</th>
+                                <th>Sub Question 2</th>
+                                <th>Created At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="questionsBody">
+                            <tr>
+                                <td colspan="10"
+                                    class="text-center text-muted">Loading
+                                    questions...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ✅ Add Question Modal -->
+        <div class="modal fade" id="addQuestionModal" tabindex="-1"
+            aria-labelledby="addQuestionModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <form id="addQuestionForm">
+                        <div class="modal-header bg-dark text-white">
+                            <h5 class="modal-title" id="addQuestionModalLabel">
+                                <i class="fas fa-question-circle"></i> Add New
+                                Question
+                            </h5>
+                            <button type="button" class="btn-close"
+                                data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <div class="modal-body">
+                            <!-- Category -->
+                            <div class="mb-3">
+                                <label class="form-label">Category</label>
+                                <select name="category" class="form-select"
+                                    required>
+                                    <option value disabled selected>-- Select
+                                        Category --</option>
+                                    <option value="Past medical history">Past
+                                        medical history</option>
+                                    <option value="Past drug history">Past drug
+                                        history</option>
+                                    <option
+                                        value="Past psychiatric history">Past
+                                        psychiatric history</option>
+                                    <option value="Personal history">Personal
+                                        history</option>
+                                    <option value="Family history">Family
+                                        history</option>
+                                    <option
+                                        value="Activities of daily living">Activities
+                                        of daily living</option>
+                                    <option value="Mood info">Mood info</option>
+                                    <option value="Mood assessment form">Mood
+                                        assessment form</option>
+                                </select>
+                            </div>
+
+                            <!-- Question Text -->
+                            <div class="mb-3">
+                                <label class="form-label">Question</label>
+                                <input type="text" name="text"
+                                    class="form-control"
+                                    placeholder="Enter question" required>
+                            </div>
+
+                            <!-- Type -->
+                            <div class="mb-3">
+                                <label class="form-label">Type</label>
+                                <select name="type" id="questionType"
+                                    class="form-control" required>
+                                    <option value>-- Select Type --</option>
+                                    <option value="mcq">MCQ</option>
+                                    <option
+                                        value="conditional">Conditional</option>
+                                </select>
+                            </div>
+
+                            <!-- MCQ Options -->
+                            <div id="mcqFields" class="d-none">
+                                <div class="mb-3">
+                                    <label class="form-label">Option 1</label>
+                                    <input type="text" name="option1"
+                                        class="form-control"
+                                        placeholder="e.g., Yes">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Option 2</label>
+                                    <input type="text" name="option2"
+                                        class="form-control"
+                                        placeholder="e.g., No">
+                                </div>
+                            </div>
+
+                            <!-- Conditional Sub-Questions -->
+                            <div id="conditionalFields" class="d-none">
+                                <div class="mb-3">
+                                    <label class="form-label">Sub Question
+                                        1</label>
+                                    <input type="text" name="sub_question1"
+                                        class="form-control"
+                                        placeholder="Enter sub-question 1">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Sub Question
+                                        2</label>
+                                    <input type="text" name="sub_question2"
+                                        class="form-control"
+                                        placeholder="Enter sub-question 2">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary"
+                                data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-success">Save
+                                Question</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ✅ View Question Modal -->
+        <div class="modal fade" id="viewQuestionModal" tabindex="-1"
+            aria-labelledby="viewQuestionModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title" id="viewQuestionModalLabel">
+                            <i class="fas fa-eye"></i> View Question
+                        </h5>
+                        <button type="button" class="btn-close"
+                            data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p><strong>Category:</strong> <span
+                                id="viewCategory"></span></p>
+                        <p><strong>Question:</strong> <span
+                                id="viewText"></span></p>
+                        <p><strong>Type:</strong> <span
+                                id="viewType"></span></p>
+                        <p><strong>Option 1:</strong> <span
+                                id="viewOption1"></span></p>
+                        <p><strong>Option 2:</strong> <span
+                                id="viewOption2"></span></p>
+                        <p><strong>Sub Question 1:</strong> <span
+                                id="viewSub1"></span></p>
+                        <p><strong>Sub Question 2:</strong> <span
+                                id="viewSub2"></span></p>
+                        <p><strong>Created At:</strong> <span
+                                id="viewCreated"></span></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ✅ Edit Question Modal -->
+        <div class="modal fade" id="editQuestionModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <form id="editQuestionForm">
+                        <div class="modal-header bg-warning">
+                            <h5 class="modal-title"><i class="fas fa-edit"></i>
+                                Edit Question</h5>
+                            <button type="button" class="btn-close"
+                                data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" id="editId">
+                            <input type="text" id="editText"
+                                class="form-control mb-3" placeholder="Question"
+                                required>
+                            <select id="editType" class="form-control mb-3"
+                                required>
+                                <option value>-- Select Type --</option>
+                                <option value="mcq">MCQ</option>
+                                <option value="conditional">Conditional</option>
+                            </select>
+                            <div id="editMcqFields" class="d-none">
+                                <input type="text" id="editOption1"
+                                    class="form-control mb-2"
+                                    placeholder="Option 1">
+                                <input type="text" id="editOption2"
+                                    class="form-control mb-2"
+                                    placeholder="Option 2">
+                            </div>
+                            <div id="editConditionalFields" class="d-none">
+                                <input type="text" id="editSub1"
+                                    class="form-control mb-2"
+                                    placeholder="Sub Question 1">
+                                <input type="text" id="editSub2"
+                                    class="form-control mb-2"
+                                    placeholder="Sub Question 2">
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit"
+                                class="btn btn-warning">Update</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- ✅ Questions Fetch + Add + View + Delete Script -->
+        <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const tbody = document.getElementById("questionsBody");
+
+      // ✅ Fetch all questions
+      fetch("/api/fetch_all_questions")
+        .then(res => res.json())
+        .then(data => {
+          tbody.innerHTML = "";
+          if (data.success && data.questions.length > 0) {
+            data.questions.forEach((q, i) => {
+              const row = `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td>${q.category || 'N/A'}</td>
+                  <td>${q.text || 'N/A'}</td>
+                  <td><span class="badge bg-info">${q.type}</span></td>
+                  <td>${q.option1 || '-'}</td>
+                  <td>${q.option2 || '-'}</td>
+                  <td>${q.sub_question1 || '-'}</td>
+                  <td>${q.sub_question2 || '-'}</td>
+                  <td>${q.created_at ? new Date(q.created_at).toLocaleDateString() : '-'}</td>
+                  <td>
+                    <button class="btn btn-sm btn-primary" title="View" onclick="viewQuestion(${q.id})"><i class="fas fa-eye"></i></button>
+                    <button class="btn btn-sm btn-warning" onclick="editQuestion(${q.id})"><i class="fas fa-edit"></i></button>
+                    <button class="btn btn-sm btn-danger" title="Delete" onclick="deleteQuestion(${q.id})"><i class="fas fa-trash"></i></button>
+                  </td>
+                </tr>`;
+              tbody.insertAdjacentHTML("beforeend", row);
+            });
+          } else {
+            tbody.innerHTML = `<tr><td colspan="10" class="text-center text-danger">No questions found</td></tr>`;
+          }
+        })
+        .catch(err => {
+          console.error("❌ Error loading questions:", err);
+          tbody.innerHTML = `<tr><td colspan="10" class="text-center text-danger">Error fetching questions</td></tr>`;
+        });
+
+      // ✅ Dynamic Type Fields
+      const typeSelect = document.getElementById("questionType");
+      const mcqFields = document.getElementById("mcqFields");
+      const conditionalFields = document.getElementById("conditionalFields");
+
+      typeSelect.addEventListener("change", () => {
+        mcqFields.classList.add("d-none");
+        conditionalFields.classList.add("d-none");
+
+        if (typeSelect.value === "mcq") {
+          mcqFields.classList.remove("d-none");
+        } else if (typeSelect.value === "conditional") {
+          conditionalFields.classList.remove("d-none");
+        }
+      });
+
+      // ✅ Add Question Form Submit
+      document.getElementById("addQuestionForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+
+        fetch("/api/add_question", {
+          method: "POST",
+          body: JSON.stringify(Object.fromEntries(formData)),
+          headers: { "Content-Type": "application/json" }
+        })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            alert("✅ Question added successfully!");
+            location.reload();
+          } else {
+            alert("❌ Error: " + data.message);
+          }
+        })
+        .catch(err => {
+          console.error("Error adding question:", err);
+        });
+      });
+    });
+
+    // ✅ View Question Function
+    function viewQuestion(id) {
+      fetch(`/api/get_question/${id}`)
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            const q = data.question;
+            document.getElementById("viewCategory").innerText = q.category || "-";
+            document.getElementById("viewText").innerText = q.text || "-";
+            document.getElementById("viewType").innerText = q.type || "-";
+            document.getElementById("viewOption1").innerText = q.option1 || "-";
+            document.getElementById("viewOption2").innerText = q.option2 || "-";
+            document.getElementById("viewSub1").innerText = q.sub_question1 || "-";
+            document.getElementById("viewSub2").innerText = q.sub_question2 || "-";
+            document.getElementById("viewCreated").innerText = q.created_at ? new Date(q.created_at).toLocaleString() : "-";
+
+            new bootstrap.Modal(document.getElementById("viewQuestionModal")).show();
+          } else {
+            alert("❌ Error: " + data.message);
+          }
+        })
+        .catch(err => console.error("Error fetching question:", err));
+    }
+    function editQuestion(id){
+      fetch(`/api/get_question/${id}`).then(r=>r.json()).then(d=>{
+        if(d.success){
+          let q=d.question;
+          document.getElementById("editId").value=q.id;
+          document.getElementById("editText").value=q.text;
+          document.getElementById("editType").value=q.type;
+          document.getElementById("editOption1").value=q.option1||"";
+          document.getElementById("editOption2").value=q.option2||"";
+          document.getElementById("editSub1").value=q.sub_question1||"";
+          document.getElementById("editSub2").value=q.sub_question2||"";
+          new bootstrap.Modal(document.getElementById("editQuestionModal")).show();
+        }
+      });
+    }
+
+    // ✅ Delete Question Function
+    function deleteQuestion(id) {
+      if (confirm("Are you sure you want to delete this question?")) {
+        fetch(`/api/delete_question/${id}`, { method: "DELETE" })
+          .then(res => res.json())
+          .then(data => {
+            if (data.success) {
+              alert("✅ " + data.message);
+              location.reload();
+            } else {
+              alert("❌ Error: " + data.message);
+            }
+          })
+          .catch(err => {
+            console.error("Error deleting question:", err);
+          });
+      }
+    }
+  </script>
+
+        <!-- ✅ Local Bootstrap JS -->
+        <script
+            src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+        <!-- ✅ Local Chart.js -->
+        <script
+            src="{{ url_for('static', filename='js/chart.min.js') }}"></script>
+        <!-- ✅ Custom Script -->
+        <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    </body>
+</html>
